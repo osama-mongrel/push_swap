@@ -39,7 +39,7 @@ void	free_split(char **strs)
 	free(strs);
 }
 
-void	parse_one_arg(char *arg, t_stack **head)
+void	parse_one_arg(char *arg, t_stack **a)
 {
 	int		i;
 	t_stack	*new;
@@ -48,29 +48,29 @@ void	parse_one_arg(char *arg, t_stack **head)
 
 	pieces = ft_split(arg, ' ');
 	if (!pieces)
-		error_exit(*head);
+		error_exit(*a);
 	if (!*pieces)
-		split_error(pieces, head);
+		split_error(pieces, a);
 	i = 0;
 	while (pieces[i])
 	{
 		if (!is_number(pieces[i]))
-			split_error(pieces, head);
+			split_error(pieces, a);
 		n = ft_atol(pieces[i++]);
-		if (n > INT_MAX || n < INT_MIN || is_dup(*head, n))
-			split_error(pieces, head);
+		if (n > INT_MAX || n < INT_MIN || is_dup(*a, n))
+			split_error(pieces, a);
 		new = stack_new((int)n);
 		if (!new)
-			split_error(pieces, head);
-		stack_add_back(head, new);
+			split_error(pieces, a);
+		stack_add_back(a, new);
 	}
 	free_split(pieces);
 }
 
-void	parse_args(int argc, char **argv, t_stack **head, int i)
+void	parse_args(int argc, char **argv, t_stack **a, int i)
 {
 	if (i == argc)
 		exit(EXIT_SUCCESS);
 	while (i < argc)
-		parse_one_arg(argv[i++], head);
+		parse_one_arg(argv[i++], a);
 }

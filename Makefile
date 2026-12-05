@@ -6,6 +6,8 @@ LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 INC = -Iincludes -I$(LIBFT_DIR)
 
+BONUS_DIR = bonus
+
 SRCS = srcs/main.c \
 	srcs/stack_utils.c \
 	srcs/parse.c \
@@ -34,12 +36,17 @@ $(LIBFT):
 %.o: %.c includes/push_swap.h
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
+bonus:
+	$(MAKE) -c $(BONUS_DIR)
+
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -c $(BONUS_DIR) clean
 	rm -f $(OBJS)
 
 fclean: clean
 	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(BONUS_DIR) fclean
 	rm -f $(NAME)
 
 re: fclean all
